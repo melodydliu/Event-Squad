@@ -1,0 +1,64 @@
+<div class="max-w-sm mx-auto py-12">
+  <div class="text-center mb-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">Create your account</h1>
+    <p class="text-sm text-slate-500">Join EventSquad and start connecting.</p>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-6">
+    <%= form_with(model: @user, url: registration_path, class: "space-y-4") do |form| %>
+      <% if @user.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+          <ul class="text-red-700 text-sm list-disc list-inside space-y-0.5">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <%= form.label :first_name, "First Name", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+          <%= form.text_field :first_name, required: true, class: "w-full" %>
+        </div>
+        <div>
+          <%= form.label :last_name, "Last Name", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+          <%= form.text_field :last_name, required: true, class: "w-full" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :email_address, "Email", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", class: "w-full" %>
+      </div>
+
+      <div>
+        <%= form.label :password, "Password", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.password_field :password, required: true, autocomplete: "new-password", class: "w-full" %>
+      </div>
+
+      <div>
+        <%= form.label :password_confirmation, "Confirm Password", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "w-full" %>
+      </div>
+
+      <div>
+        <%= form.label :role, "I am a...", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.select :role,
+          [["Business / Employer (I post jobs)", "business"],
+           ["Freelancer (I find work)", "freelancer"],
+           ["Both", "both"]],
+          {},
+          class: "w-full" %>
+      </div>
+
+      <div class="pt-1">
+        <%= form.submit "Create Account", class: "w-full bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-semibold transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+
+  <p class="mt-5 text-center text-sm text-slate-400">
+    Already have an account? <%= link_to "Sign in", new_session_path, class: "text-blue-600 hover:text-blue-700 font-medium transition-colors" %>
+  </p>
+</div>

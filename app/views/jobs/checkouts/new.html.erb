@@ -1,0 +1,27 @@
+<div class="max-w-sm mx-auto py-12">
+  <div class="text-center mb-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">Publish Job</h1>
+    <p class="text-sm text-slate-500">Make your listing visible to freelancers on EventSquad.</p>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-5 mb-6">
+    <h2 class="text-base font-semibold text-slate-900 mb-1"><%= @job.title %></h2>
+    <p class="text-sm text-slate-400">
+      <%= @job.job_type_labels.join(", ") %> &middot; <%= @job.event_date.strftime("%b %-d, %Y") %> &middot; <%= @job.city %>, <%= @job.state %>
+    </p>
+
+    <div class="border-t border-slate-100 mt-4 pt-4">
+      <div class="flex justify-between items-center">
+        <span class="text-sm text-slate-700">Job posting fee</span>
+        <span class="text-base font-bold text-slate-900">$5.00</span>
+      </div>
+    </div>
+  </div>
+
+  <%= button_to "Pay & Publish", job_checkout_path(@job),
+    class: "w-full bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-semibold transition-colors" %>
+
+  <div class="mt-4 text-center">
+    <%= link_to "Back to job", @job, class: "text-sm text-slate-400 hover:text-slate-600 transition-colors" %>
+  </div>
+</div>

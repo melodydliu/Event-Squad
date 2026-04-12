@@ -1,0 +1,7 @@
+<h1>Verify your email address</h1>
+
+<p>Thanks for signing up for EventSquad! Click the link below to verify your email address.</p>
+
+<p><%= link_to "Verify Email", email_verification_url(@user.generate_token_for(:email_verification)) %></p>
+
+<p>This link expires in 24 hours.</p>

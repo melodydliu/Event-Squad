@@ -1,0 +1,77 @@
+<div class="bg-gradient-to-br from-violet-50 via-sky-50 to-teal-50 rounded-3xl px-8 py-10 mb-8 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-56 h-56 bg-gradient-to-bl from-violet-200/30 to-transparent rounded-full -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+  <div class="absolute bottom-0 left-1/4 w-36 h-36 bg-gradient-to-tr from-teal-200/30 to-transparent rounded-full translate-y-1/2 pointer-events-none"></div>
+  <div class="relative">
+    <h1 class="text-4xl font-bold text-slate-900 leading-tight mb-3">
+      Find your next<br><span class="text-violet-500">event pro.</span>
+    </h1>
+    <p class="text-slate-500 text-base max-w-md">Experienced freelancers across every corner of the events industry.</p>
+  </div>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-2xl p-5 mb-6">
+  <%= form_with url: freelancers_path, method: :get do |form| %>
+    <div class="flex flex-wrap gap-3 items-center">
+      <%= form.text_field :query, placeholder: "Search by name or skill...", value: params[:query], class: "max-w-xs text-sm" %>
+      <%= form.text_field :location, placeholder: "City or state", value: params[:location], class: "max-w-xs text-sm" %>
+      <%= form.submit "Search", class: "bg-blue-600 text-white px-5 h-11 rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-medium transition-colors shrink-0" %>
+      <% if params[:query].present? || params[:location].present? %>
+        <%= link_to "Clear", freelancers_path, class: "text-sm text-slate-400 hover:text-slate-600 transition-colors" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<% if @freelancers.any? %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% @freelancers.each do |freelancer| %>
+      <%= link_to user_path(freelancer), class: "bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md hover:border-slate-300 transition-all block" do %>
+        <div class="flex items-start gap-3 mb-3">
+          <% if freelancer.profile_image.attached? %>
+            <%= image_tag freelancer.profile_image.variant(resize_to_fill: [48, 48]), class: "w-12 h-12 rounded-full object-cover shrink-0" %>
+          <% else %>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-400 to-rose-400 flex items-center justify-center shrink-0">
+              <span class="text-white text-sm font-semibold"><%= freelancer.first_name[0] %><%= freelancer.last_name[0] %></span>
+            </div>
+          <% end %>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate"><%= freelancer.full_name %></p>
+            <% if freelancer.city.present? %>
+              <p class="text-xs text-slate-400 mt-0.5"><%= [freelancer.city, freelancer.state].compact_blank.join(", ") %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <% if freelancer.bio.present? %>
+          <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-3"><%= freelancer.bio %></p>
+        <% end %>
+
+        <div class="flex items-center justify-between">
+          <% avg = freelancer.average_rating %>
+          <% if avg %>
+            <div class="flex items-center gap-1">
+              <span class="text-sm"><%= star_rating_html(avg) %></span>
+              <span class="text-xs text-slate-400">(<%= freelancer.received_reviews.size %>)</span>
+            </div>
+          <% else %>
+            <span class="text-xs text-slate-300">No reviews yet</span>
+          <% end %>
+
+          <% if freelancer.years_experience.present? %>
+            <span class="text-xs text-slate-400"><%= pluralize(freelancer.years_experience, "yr") %> exp</span>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center py-20">
+    <div class="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+      </svg>
+    </div>
+    <p class="text-sm font-medium text-slate-900 mb-1">No freelancers found</p>
+    <p class="text-sm text-slate-400">Try adjusting your search.</p>
+  </div>
+<% end %>

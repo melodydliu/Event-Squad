@@ -1,0 +1,133 @@
+<div class="max-w-xl mx-auto">
+  <div class="mb-6">
+    <%= link_to :back, class: "inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-600 transition-colors" do %>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      Back
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+    <div class="flex items-start gap-4">
+      <% if @user.profile_image.attached? %>
+        <%= image_tag @user.profile_image.variant(resize_to_fill: [72, 72]), class: "rounded-full w-[72px] h-[72px] object-cover shrink-0" %>
+      <% else %>
+        <div class="w-[72px] h-[72px] rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+          <span class="text-slate-500 text-xl font-semibold"><%= @user.first_name[0] %><%= @user.last_name[0] %></span>
+        </div>
+      <% end %>
+      <div>
+        <p class="text-lg font-bold text-slate-900"><%= @user.full_name %></p>
+        <p class="text-sm text-slate-400 mt-0.5 capitalize"><%= @user.role %></p>
+        <% avg = @user.average_rating %>
+        <% if avg %>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="text-sm"><%= star_rating_html(avg) %></span>
+            <span class="text-xs text-slate-400">(<%= @user.received_reviews.size %> reviews)</span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-100 pt-5 space-y-4">
+      <% if @user.bio.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Bio</p>
+          <p class="text-sm text-slate-700 leading-relaxed"><%= @user.bio %></p>
+        </div>
+      <% end %>
+
+      <% if @user.city.present? || @user.state.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Location</p>
+          <p class="text-sm text-slate-700"><%= [@user.city, @user.state].compact_blank.join(", ") %></p>
+        </div>
+      <% end %>
+
+      <% if @user.years_experience.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Experience</p>
+          <p class="text-sm text-slate-700"><%= pluralize(@user.years_experience, "year") %></p>
+        </div>
+      <% end %>
+
+      <% if @user.instagram_handle.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Instagram</p>
+          <p class="text-sm"><%= link_to "@#{@user.instagram_handle}", "https://instagram.com/#{@user.instagram_handle}", target: "_blank", class: "text-blue-600 hover:text-blue-700 transition-colors" %></p>
+        </div>
+      <% end %>
+
+      <% if @user.website_url.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Website</p>
+          <p class="text-sm"><%= link_to @user.website_url, @user.website_url, target: "_blank", class: "text-blue-600 hover:text-blue-700 transition-colors" %></p>
+        </div>
+      <% end %>
+
+      <div>
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Member Since</p>
+        <p class="text-sm text-slate-700"><%= @user.created_at.strftime("%B %Y") %></p>
+      </div>
+    </div>
+
+    <% if @user.freelancer? && @user.accepted_payments.present? %>
+      <div class="border-t border-slate-100 pt-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Accepts Payment Via</p>
+        <div class="flex flex-wrap gap-2">
+          <% @user.accepted_payments.each do |method| %>
+            <span class="text-xs font-medium text-slate-600 border border-slate-200 rounded-lg px-3 py-1"><%= User::PAYMENT_METHOD_LABELS[method] %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @user.business? && @posted_jobs.any? %>
+      <div class="border-t border-slate-100 pt-5">
+        <h2 class="text-sm font-semibold text-slate-900 mb-3">Open Jobs</h2>
+        <div class="space-y-2">
+          <% @posted_jobs.each do |job| %>
+            <div class="border border-slate-100 rounded-xl p-3 flex justify-between items-center gap-4">
+              <div class="min-w-0">
+                <h3 class="text-sm font-medium"><%= link_to job.title, job, class: "text-slate-900 hover:text-blue-600 transition-colors" %></h3>
+                <p class="text-xs text-slate-400 mt-0.5"><%= job.event_date.strftime("%b %-d, %Y") %> &middot; <%= job.city %>, <%= job.state %></p>
+              </div>
+              <p class="text-sm font-semibold text-blue-600 shrink-0"><%= job.pay_display %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Reviews received %>
+  <% if @user.received_reviews.any? %>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 mt-4">
+      <h2 class="text-sm font-semibold text-slate-900 mb-4">Reviews</h2>
+      <div class="space-y-4">
+        <% @user.received_reviews.includes(:reviewer, :job).each do |review| %>
+          <div class="flex gap-3">
+            <div class="shrink-0">
+              <% if review.reviewer.profile_image.attached? %>
+                <%= image_tag review.reviewer.profile_image.variant(resize_to_fill: [32, 32]), class: "w-8 h-8 rounded-full object-cover" %>
+              <% else %>
+                <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                  <span class="text-slate-500 text-xs font-semibold"><%= review.reviewer.first_name[0] %></span>
+                </div>
+              <% end %>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <p class="text-xs font-semibold text-slate-700"><%= review.reviewer.full_name %></p>
+                <span class="text-xs"><%= star_rating_html(review.rating) %></span>
+              </div>
+              <p class="text-xs text-slate-400 mb-1"><%= review.job.title %></p>
+              <% if review.body.present? %>
+                <p class="text-sm text-slate-600 leading-relaxed"><%= review.body %></p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

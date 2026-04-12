@@ -1,0 +1,64 @@
+wedding_install:
+  title: Wedding Setup Helpers Needed
+  description: Need help setting up floral arrangements and decor for a spring wedding at a downtown venue. Must be able to lift and carry.
+  job_types: <%= ["setup_breakdown", "floral_decor"].to_json %>
+  location: The Grand Ballroom, 123 Main St
+  city: Austin
+  state: TX
+  event_date: <%= 2.weeks.from_now %>
+  pay_rate: 25.00
+  pay_type: hourly
+  hours_estimate: 6.0
+  workers_needed: 2
+  status: open
+  paid_at: <%= 1.week.ago %>
+  published_at: <%= 1.week.ago %>
+  user: alice
+
+delivery_run:
+  title: Catering Staff for Valentine's Day Event
+  description: Need reliable catering staff to help serve guests at a Valentine's Day dinner event. Experience preferred.
+  job_types: <%= ["catering_food_service"].to_json %>
+  location: Grand Hotel, 456 Oak Ave
+  city: Austin
+  state: TX
+  event_date: <%= 1.month.from_now %>
+  pay_rate: 20.00
+  pay_type: hourly
+  hours_estimate: 8.0
+  workers_needed: 3
+  status: open
+  paid_at: <%= 2.weeks.ago %>
+  published_at: <%= 2.weeks.ago %>
+  user: alice
+
+completed_job:
+  title: Post-Event Breakdown Crew
+  description: Help break down tables, chairs, and decor after a corporate gala. Quick work, just need extra hands.
+  job_types: <%= ["setup_breakdown"].to_json %>
+  location: Convention Center
+  city: Austin
+  state: TX
+  event_date: <%= 1.week.ago %>
+  pay_rate: 18.00
+  pay_type: hourly
+  hours_estimate: 3.0
+  workers_needed: 1
+  status: completed
+  paid_at: <%= 1.month.ago %>
+  published_at: <%= 1.month.ago %>
+  user: alice
+
+draft_job:
+  title: Unpublished Event Staff Job
+  description: Draft job posting that has not been published yet, needs payment to go live.
+  job_types: <%= ["hospitality_staffing"].to_json %>
+  location: The Ritz, 789 Elm St
+  city: Austin
+  state: TX
+  event_date: <%= 3.weeks.from_now %>
+  pay_rate: 30.00
+  pay_type: hourly
+  workers_needed: 1
+  status: draft
+  user: alice

@@ -1,0 +1,11 @@
+<p>Hi <%= @business.first_name %>,</p>
+
+<p><strong><%= @applicant.full_name %></strong> has applied for your job posting: <strong><%= @job.title %></strong>.</p>
+
+<% if @job_application.message.present? %>
+  <p>Their message: "<%= @job_application.message %>"</p>
+<% end %>
+
+<p>Review their application and respond from your job listing.</p>
+
+<p>— The EventSquad Team</p>

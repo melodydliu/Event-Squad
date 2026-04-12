@@ -1,0 +1,35 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+alice:
+  email_address: alice@example.com
+  password_digest: <%= password_digest %>
+  first_name: Alice
+  last_name: Johnson
+  role: business
+  bio: Event planning company in Austin specializing in weddings and corporate events.
+  city: Austin
+  state: TX
+  email_verified_at: <%= 1.week.ago %>
+
+bob:
+  email_address: bob@example.com
+  password_digest: <%= password_digest %>
+  first_name: Bob
+  last_name: Smith
+  role: freelancer
+  bio: Freelance event staff available weekends and evenings.
+  city: Austin
+  state: TX
+  email_verified_at: <%= 1.week.ago %>
+  accepted_payments: <%= ["venmo", "zelle"].to_json %>
+
+carol:
+  email_address: carol@example.com
+  password_digest: <%= password_digest %>
+  first_name: Carol
+  last_name: Davis
+  role: both
+  city: Dallas
+  state: TX
+  email_verified_at: <%= 1.week.ago %>
+  accepted_payments: <%= ["cashapp", "paypal"].to_json %>

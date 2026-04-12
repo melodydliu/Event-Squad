@@ -1,0 +1,17 @@
+bob_applies_wedding:
+  job: wedding_install
+  user: bob
+  status: pending
+  message: I have 3 years of experience with large event installations.
+
+carol_applies_wedding:
+  job: wedding_install
+  user: carol
+  status: accepted
+  message: Available and experienced with wedding florals.
+
+bob_applies_delivery:
+  job: delivery_run
+  user: bob
+  status: pending
+  message: I have a truck and know the Austin area well.

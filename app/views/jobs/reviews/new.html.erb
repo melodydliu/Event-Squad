@@ -1,0 +1,44 @@
+<div class="max-w-md mx-auto">
+  <div class="mb-6">
+    <%= link_to job_path(@job), class: "inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-600 transition-colors" do %>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      Back to job
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-6">
+    <h1 class="text-xl font-bold text-slate-900 mb-1">Leave a Review</h1>
+    <p class="text-sm text-slate-500 mb-6">
+      How did <strong><%= @reviewee.full_name %></strong> do on <em><%= @job.title %></em>?
+    </p>
+
+    <% if @review.errors.any? %>
+      <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+        <ul class="text-red-700 text-sm list-disc list-inside space-y-0.5">
+          <% @review.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with(url: job_reviews_path(@job), model: @review, class: "space-y-5") do |form| %>
+      <%= form.hidden_field :reviewee_id, value: @reviewee.id %>
+
+      <div>
+        <%= form.label :rating, "Rating", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.select :rating,
+          [[" ★ Poor (1)", 1], [" ★★ Fair (2)", 2], [" ★★★ Good (3)", 3], [" ★★★★ Great (4)", 4], [" ★★★★★ Excellent (5)", 5]],
+          { include_blank: "Select a rating" },
+          class: "w-full" %>
+      </div>
+
+      <div>
+        <%= form.label :body, "Notes (optional)", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.text_area :body, rows: 4, placeholder: "Describe their work, reliability, and professionalism...", class: "w-full" %>
+      </div>
+
+      <%= form.submit "Submit Review", class: "w-full bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-medium transition-colors" %>
+    <% end %>
+  </div>
+</div>

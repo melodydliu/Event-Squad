@@ -1,0 +1,89 @@
+<div class="max-w-xl mx-auto">
+  <div class="flex justify-between items-baseline mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Profile</h1>
+    <%= link_to "Edit", edit_profile_path, class: "text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors" %>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+    <div class="flex items-center gap-4">
+      <% if current_user.profile_image.attached? %>
+        <%= image_tag current_user.profile_image.variant(resize_to_fill: [72, 72]), class: "rounded-full w-[72px] h-[72px] object-cover shrink-0" %>
+      <% else %>
+        <div class="w-[72px] h-[72px] rounded-full bg-slate-100 flex items-center justify-center shrink-0">
+          <span class="text-slate-500 text-xl font-semibold"><%= current_user.first_name[0] %><%= current_user.last_name[0] %></span>
+        </div>
+      <% end %>
+      <div>
+        <p class="text-lg font-bold text-slate-900"><%= current_user.full_name %></p>
+        <p class="text-sm text-slate-400 mt-0.5 capitalize"><%= current_user.role %></p>
+        <% avg = current_user.average_rating %>
+        <% if avg %>
+          <div class="flex items-center gap-1 mt-1">
+            <span class="text-sm"><%= star_rating_html(avg) %></span>
+            <span class="text-xs text-slate-400">(<%= current_user.received_reviews.size %> reviews)</span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-100 pt-5 space-y-4">
+      <div>
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Email</p>
+        <p class="text-sm text-slate-700"><%= current_user.email_address %></p>
+      </div>
+
+      <% if current_user.bio.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Bio</p>
+          <p class="text-sm text-slate-700 leading-relaxed"><%= current_user.bio %></p>
+        </div>
+      <% end %>
+
+      <% if current_user.city.present? || current_user.state.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Location</p>
+          <p class="text-sm text-slate-700"><%= [current_user.city, current_user.state].compact_blank.join(", ") %></p>
+        </div>
+      <% end %>
+
+      <% if current_user.phone.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Phone</p>
+          <p class="text-sm text-slate-700"><%= current_user.phone %></p>
+        </div>
+      <% end %>
+
+      <% if current_user.years_experience.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Experience</p>
+          <p class="text-sm text-slate-700"><%= pluralize(current_user.years_experience, "year") %></p>
+        </div>
+      <% end %>
+
+      <% if current_user.instagram_handle.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Instagram</p>
+          <p class="text-sm text-slate-700">@<%= current_user.instagram_handle %></p>
+        </div>
+      <% end %>
+
+      <% if current_user.website_url.present? %>
+        <div>
+          <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Website</p>
+          <p class="text-sm mt-0.5"><%= link_to current_user.website_url, current_user.website_url, target: "_blank", class: "text-blue-600 hover:text-blue-700 transition-colors" %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <% if current_user.freelancer? && current_user.accepted_payments.present? %>
+      <div class="border-t border-slate-100 pt-5">
+        <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Accepted Payments</p>
+        <div class="flex flex-wrap gap-2">
+          <% current_user.accepted_payments.each do |method| %>
+            <span class="text-xs font-medium text-slate-600 border border-slate-200 rounded-lg px-3 py-1"><%= User::PAYMENT_METHOD_LABELS[method] %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

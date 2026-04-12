@@ -1,0 +1,59 @@
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="flex justify-between h-16 items-center">
+      <div class="flex items-center gap-8">
+        <%= link_to jobs_path, class: "flex items-center gap-2 text-slate-900 hover:text-slate-700 transition-colors" do %>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="22" height="22" rx="6" fill="#2563EB"/>
+            <path d="M6 11.5L9.5 15L16 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="font-semibold text-base tracking-tight">EventSquad</span>
+        <% end %>
+
+        <div class="hidden sm:flex items-center gap-6">
+          <%= link_to "Browse Jobs", jobs_path, class: "text-sm text-slate-500 hover:text-slate-900 transition-colors" %>
+          <%= link_to "Find Talent", freelancers_path, class: "text-sm text-slate-500 hover:text-slate-900 transition-colors" %>
+          <% if authenticated? %>
+            <%= link_to "Dashboard", dashboard_path, class: "text-sm text-slate-500 hover:text-slate-900 transition-colors" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <% if authenticated? %>
+          <% if current_user.business? %>
+            <%= link_to "Post a Job", new_job_path, class: "bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 text-sm font-medium transition-colors" %>
+          <% end %>
+
+          <div data-controller="dropdown" class="relative">
+            <button data-action="click->dropdown#toggle" class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-rose-400 flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer overflow-hidden">
+              <% if current_user.profile_image.attached? %>
+                <%= image_tag current_user.profile_image.variant(resize_to_fill: [36, 36]), class: "w-9 h-9 rounded-full object-cover" %>
+              <% else %>
+                <span class="text-white text-xs font-semibold"><%= current_user.first_name[0] %><%= current_user.last_name[0] %></span>
+              <% end %>
+            </button>
+
+            <div data-dropdown-target="menu" class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50">
+              <div class="px-3 py-2.5 border-b border-slate-100">
+                <p class="text-sm font-semibold text-slate-900 truncate"><%= current_user.full_name %></p>
+                <p class="text-xs text-slate-400 truncate mt-0.5"><%= current_user.email_address %></p>
+              </div>
+
+              <%= link_to "Profile", profile_path, class: "flex items-center px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors" %>
+              <%= link_to "Account", account_path, class: "flex items-center px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors" %>
+              <%= link_to "Billing", billing_path, class: "flex items-center px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors" %>
+
+              <div class="border-t border-slate-100 mt-1">
+                <%= button_to "Sign Out", session_path, method: :delete, class: "w-full text-left px-3 py-2.5 text-sm text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-colors" %>
+              </div>
+            </div>
+          </div>
+        <% else %>
+          <%= link_to "Sign In", new_session_path, class: "text-sm text-slate-600 hover:text-slate-900 transition-colors font-medium" %>
+          <%= link_to "Get Started", new_registration_path, class: "bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 text-sm font-medium transition-colors" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

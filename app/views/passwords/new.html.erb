@@ -1,0 +1,23 @@
+<div class="max-w-sm mx-auto py-12">
+  <div class="text-center mb-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">Reset Password</h1>
+    <p class="text-sm text-slate-500">We'll send reset instructions to your email.</p>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-2xl p-6">
+    <%= form_with url: passwords_path, class: "space-y-4" do |form| %>
+      <div>
+        <%= form.label :email_address, "Email", class: "block text-sm font-medium text-slate-700 mb-1.5" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", class: "w-full" %>
+      </div>
+
+      <div class="pt-1">
+        <%= form.submit "Send Reset Instructions", class: "w-full bg-blue-600 text-white py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer text-sm font-semibold transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+
+  <p class="mt-5 text-center text-sm text-slate-400">
+    <%= link_to "Back to sign in", new_session_path, class: "text-blue-600 hover:text-blue-700 transition-colors" %>
+  </p>
+</div>
